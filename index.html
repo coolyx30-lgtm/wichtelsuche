@@ -17,15 +17,12 @@
   <div class="sheet">
     <h1>Stoppt die Wichtel!</h1>
     <p class="lead">Sie haben ein Geschenk versteckt. Rettet Weihnachten!</p>
-    <button class="go" id="save">Weihnachten retten</button>
-    <div id="introForm" hidden>
-      <form id="startForm">
-        <label for="startCode">Startcode</label>
-        <div class="row"><input id="startCode" autocomplete="off" spellcheck="false" autocapitalize="characters"><button class="go" id="startBtn">Los geht’s</button></div>
-        <p class="err" id="startErr" role="alert"></p>
-      </form>
-      <button class="ghost" id="resume" hidden>Weiterspielen</button>
-    </div>
+    <form id="gate">
+      <div id="codeRow" hidden><label for="startCode">Startcode</label><input id="startCode" autocomplete="off" spellcheck="false" autocapitalize="characters"></div>
+      <button class="go" id="save">Weihnachten retten</button>
+      <p class="err" id="startErr" role="alert"></p>
+    </form>
+    <div id="ready" hidden><button class="go" id="startBtn">Los geht’s</button> <button class="ghost" id="resume" hidden>Weiterspielen</button></div>
   </div>
   <div class="big" aria-hidden="true"><svg class="house" viewBox="0 0 240 232"><path class="g0" d="M4 158H58M182 158H236"/>
 <g data-s="1"><path d="M50 204H190V213H50Z"/><path class="t" d="M58 213l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9"/></g>

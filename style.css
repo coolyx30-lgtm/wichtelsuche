@@ -30,7 +30,7 @@ input::placeholder{color:#8a95a5}
 .row{display:flex;gap:10px}.row input{flex:1;min-width:0}.row button{white-space:nowrap}
 .ghost{color:inherit}
 
-#save{min-height:54px;font-size:1.15rem;padding-inline:26px}
+#save,#ready button{min-height:54px;font-size:1.15rem;padding-inline:26px}#codeRow{margin-bottom:12px}#ready{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:calc(1.45em + 6px)}
 #ton{position:fixed;z-index:5;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:46px;height:46px;padding:0;display:grid;place-items:center;background:#0b1f3ccc;color:var(--linie);border-color:#0b1f3c00}#ton svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#ton .x{opacity:0}#ton.aus .x{opacity:1}
 #hud{position:fixed;inset:0;pointer-events:none}#hud>*{pointer-events:auto}
 .tb{position:absolute;left:max(16px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));width:min(330px,calc(100vw - 128px));background:var(--papier);color:var(--tinte);padding:10px 15px 12px;box-shadow:0 8px 24px #04101f59}
