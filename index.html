@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#123058">
+<title>Finde den Weihnachtswicht!</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123058'/%3E%3Cpath d='M16 3 25 19H7Z' fill='%23d8402f'/%3E%3Cpath d='M8 19h16q0 10-8 11-8-1-8-11Z' fill='%23f7f4ec'/%3E%3Ccircle cx='16' cy='20' r='2.6' fill='%23e9a88a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="c" aria-label="3D-Scan des aktuellen Raums"></canvas>
+
+<main id="intro">
+  <div class="sheet">
+    <h1>Finde den Weihnachts&shy;wicht!</h1>
+    <p class="lead">Irgendwo in diesem Haus haben sich Wichtel versteckt. Sieben Scans, vier Baupläne und am Ende ein Geschenk.</p>
+    <ol class="how">
+      <li>Legt die vier ausgedruckten Pläne und einen Stift bereit.</li>
+      <li>Sucht in jedem Scan den Wichtel und tippt ihn an.</li>
+      <li>Er verrät euch, wo er überall war. Auf dem Plan steht dort je ein Buchstabe.</li>
+    </ol>
+    <form id="startForm">
+      <label for="startCode">Startcode von eurer Einladung</label>
+      <div class="row"><input id="startCode" autocomplete="off" spellcheck="false" autocapitalize="characters"><button class="go" id="startBtn">Los geht’s</button></div>
+      <p class="err" id="startErr" role="alert"></p>
+    </form>
+    <button class="ghost" id="resume" hidden>Letzten Stand weiterspielen</button>
+  </div>
+  <div class="big" aria-hidden="true"><svg class="house" viewBox="0 0 240 232"><path class="g0" d="M4 158H58M182 158H236"/>
+<g data-s="1"><path d="M50 204H190V213H50Z"/><path class="t" d="M58 213l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9"/></g>
+<g data-s="2"><path d="M58 204V158H67V204M173 204V158H182V204"/><path class="t" d="M58 170h9m-9 12h9m-9 12h9m106-24h9m-9 12h9m-9 12h9"/><path d="M84 204v-7h11v-7h11v-7h11v-7h11v-7h11v-7h11"/></g>
+<g data-s="3"><path d="M58 158H182M58 158V108H66V158M174 158V108H182V158"/><path d="M84 158V122H104V158M130 122H160V144H130Z"/><path class="t" d="M145 122V144M130 133H160"/><circle cx="100" cy="141" r="1.2"/></g>
+<g data-s="4"><path d="M50 108H190V100H50Z"/><path d="M70 100v8m7-8v8m19-8v8m7-8v8m19-8v8m7-8v8m19-8v8m7-8v8"/></g>
+<g data-s="5"><path d="M50 100L120 42L190 100M62 100L120 52L178 100"/><path d="M116 100V56M124 100V56M88 78H152"/></g>
+<g data-s="6"><path d="M42 104L120 38L198 104L193 109L120 48L47 109Z" class="f"/><path d="M152 65V44H166V77"/><path class="t" d="M58 90l6 5m4-13l6 5m4-14l6 5m4-14l6 5m4-13l6 5m76 29l-6 5m-4-13l-6 5m-4-14l-6 5m-4-14l-6 5m-4-13l-6 5"/></g>
+<g data-s="7" class="r"><path d="M120 38V14"/><path class="fr" d="M120 4L110 19H115L107 30H133L125 19H130Z"/><path class="rb" d="M107 30l-8 9m34-9l8 9m-26-9l-3 10m10-10l3 10"/><path class="li" d="M131 123H144V132H131ZM146 123H159V132H146ZM131 134H144V143H131ZM146 134H159V143H146Z"/></g></svg></div>
+</main>
+
+<div id="hud" hidden>
+  <header class="tb"><span id="no"></span><strong id="title"></strong><p id="task"></p></header>
+  <div id="prog" role="img" aria-label="Baufortschritt"><svg class="house" viewBox="0 0 240 232"><path class="g0" d="M4 158H58M182 158H236"/>
+<g data-s="1"><path d="M50 204H190V213H50Z"/><path class="t" d="M58 213l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9"/></g>
+<g data-s="2"><path d="M58 204V158H67V204M173 204V158H182V204"/><path class="t" d="M58 170h9m-9 12h9m-9 12h9m106-24h9m-9 12h9m-9 12h9"/><path d="M84 204v-7h11v-7h11v-7h11v-7h11v-7h11v-7h11"/></g>
+<g data-s="3"><path d="M58 158H182M58 158V108H66V158M174 158V108H182V158"/><path d="M84 158V122H104V158M130 122H160V144H130Z"/><path class="t" d="M145 122V144M130 133H160"/><circle cx="100" cy="141" r="1.2"/></g>
+<g data-s="4"><path d="M50 108H190V100H50Z"/><path d="M70 100v8m7-8v8m19-8v8m7-8v8m19-8v8m7-8v8m19-8v8m7-8v8"/></g>
+<g data-s="5"><path d="M50 100L120 42L190 100M62 100L120 52L178 100"/><path d="M116 100V56M124 100V56M88 78H152"/></g>
+<g data-s="6"><path d="M42 104L120 38L198 104L193 109L120 48L47 109Z" class="f"/><path d="M152 65V44H166V77"/><path class="t" d="M58 90l6 5m4-13l6 5m4-14l6 5m4-14l6 5m4-13l6 5m76 29l-6 5m-4-13l-6 5m-4-14l-6 5m-4-14l-6 5m-4-13l-6 5"/></g>
+<g data-s="7" class="r"><path d="M120 38V14"/><path class="fr" d="M120 4L110 19H115L107 30H133L125 19H130Z"/><path class="rb" d="M107 30l-8 9m34-9l8 9m-26-9l-3 10m10-10l3 10"/><path class="li" d="M131 123H144V132H131ZM146 123H159V132H146ZM131 134H144V143H131ZM146 134H159V143H146Z"/></g></svg></div>
+  <nav><button id="topBtn">Von oben</button><button id="hintBtn">Tipp</button><button id="again" class="quiet">Neu starten</button></nav>
+  <section id="card" hidden aria-live="polite"><button id="cardTab">Rätsel zuklappen</button><div id="cardBody"></div></section>
+</div>
+<div id="toast" role="status"></div>
+
+<div id="busy" hidden><div class="big"><svg class="house" viewBox="0 0 240 232"><path class="g0" d="M4 158H58M182 158H236"/>
+<g data-s="1"><path d="M50 204H190V213H50Z"/><path class="t" d="M58 213l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9"/></g>
+<g data-s="2"><path d="M58 204V158H67V204M173 204V158H182V204"/><path class="t" d="M58 170h9m-9 12h9m-9 12h9m106-24h9m-9 12h9m-9 12h9"/><path d="M84 204v-7h11v-7h11v-7h11v-7h11v-7h11v-7h11"/></g>
+<g data-s="3"><path d="M58 158H182M58 158V108H66V158M174 158V108H182V158"/><path d="M84 158V122H104V158M130 122H160V144H130Z"/><path class="t" d="M145 122V144M130 133H160"/><circle cx="100" cy="141" r="1.2"/></g>
+<g data-s="4"><path d="M50 108H190V100H50Z"/><path d="M70 100v8m7-8v8m19-8v8m7-8v8m19-8v8m7-8v8m19-8v8m7-8v8"/></g>
+<g data-s="5"><path d="M50 100L120 42L190 100M62 100L120 52L178 100"/><path d="M116 100V56M124 100V56M88 78H152"/></g>
+<g data-s="6"><path d="M42 104L120 38L198 104L193 109L120 48L47 109Z" class="f"/><path d="M152 65V44H166V77"/><path class="t" d="M58 90l6 5m4-13l6 5m4-14l6 5m4-14l6 5m4-13l6 5m76 29l-6 5m-4-13l-6 5m-4-14l-6 5m-4-14l-6 5m-4-13l-6 5"/></g>
+<g data-s="7" class="r"><path d="M120 38V14"/><path class="fr" d="M120 4L110 19H115L107 30H133L125 19H130Z"/><path class="rb" d="M107 30l-8 9m34-9l8 9m-26-9l-3 10m10-10l3 10"/><path class="li" d="M131 123H144V132H131ZM146 123H159V132H146ZM131 134H144V143H131ZM146 134H159V143H146Z"/></g></svg></div><p id="busyT"></p><div id="barBox"><i id="bar"></i></div></div>
+<div id="say" hidden role="dialog" aria-modal="true"><div class="big"><svg class="house" viewBox="0 0 240 232"><path class="g0" d="M4 158H58M182 158H236"/>
+<g data-s="1"><path d="M50 204H190V213H50Z"/><path class="t" d="M58 213l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9"/></g>
+<g data-s="2"><path d="M58 204V158H67V204M173 204V158H182V204"/><path class="t" d="M58 170h9m-9 12h9m-9 12h9m106-24h9m-9 12h9m-9 12h9"/><path d="M84 204v-7h11v-7h11v-7h11v-7h11v-7h11v-7h11"/></g>
+<g data-s="3"><path d="M58 158H182M58 158V108H66V158M174 158V108H182V158"/><path d="M84 158V122H104V158M130 122H160V144H130Z"/><path class="t" d="M145 122V144M130 133H160"/><circle cx="100" cy="141" r="1.2"/></g>
+<g data-s="4"><path d="M50 108H190V100H50Z"/><path d="M70 100v8m7-8v8m19-8v8m7-8v8m19-8v8m7-8v8m19-8v8m7-8v8"/></g>
+<g data-s="5"><path d="M50 100L120 42L190 100M62 100L120 52L178 100"/><path d="M116 100V56M124 100V56M88 78H152"/></g>
+<g data-s="6"><path d="M42 104L120 38L198 104L193 109L120 48L47 109Z" class="f"/><path d="M152 65V44H166V77"/><path class="t" d="M58 90l6 5m4-13l6 5m4-14l6 5m4-14l6 5m4-13l6 5m76 29l-6 5m-4-13l-6 5m-4-14l-6 5m-4-14l-6 5m-4-13l-6 5"/></g>
+<g data-s="7" class="r"><path d="M120 38V14"/><path class="fr" d="M120 4L110 19H115L107 30H133L125 19H130Z"/><path class="rb" d="M107 30l-8 9m34-9l8 9m-26-9l-3 10m10-10l3 10"/><path class="li" d="M131 123H144V132H131ZM146 123H159V132H146ZM131 134H144V143H131ZM146 134H159V143H146Z"/></g></svg></div><h2 id="sayH"></h2><p id="sayT"></p><button class="go" id="sayB">Weiter</button></div>
+
+<article id="fin" hidden>
+  <figure><img id="finImg" alt="Katze Kopf an Kopf mit dem singenden Weihnachtswicht"></figure>
+  <div class="txt"><h1 id="finH"></h1><div id="finB"></div><p class="acts"><button class="go" id="finBack">Zurück in den Raum</button><button class="ghost" id="finAgain">Von vorne spielen</button></p></div>
+</article>
+<script type="module" src="app.js"></script>
+</body>
+</html>
