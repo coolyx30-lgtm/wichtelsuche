@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#123058">
-<title>Finde den Weihnachtswicht!</title>
+<title>Stoppt die Wichtel!</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123058'/%3E%3Cpath d='M16 3 25 19H7Z' fill='%23d8402f'/%3E%3Cpath d='M8 19h16q0 10-8 11-8-1-8-11Z' fill='%23f7f4ec'/%3E%3Ccircle cx='16' cy='20' r='2.6' fill='%23e9a88a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -15,19 +15,17 @@
 
 <main id="intro">
   <div class="sheet">
-    <h1>Finde den Weihnachts&shy;wicht!</h1>
-    <p class="lead">Irgendwo in diesem Haus haben sich Wichtel versteckt. Sieben Scans, vier Baupläne und am Ende ein Geschenk.</p>
-    <ol class="how">
-      <li>Legt die vier ausgedruckten Pläne und einen Stift bereit.</li>
-      <li>Sucht in jedem Scan den Wichtel und tippt ihn an.</li>
-      <li>Er verrät euch, wo er überall war. Auf dem Plan steht dort je ein Buchstabe.</li>
-    </ol>
-    <form id="startForm">
-      <label for="startCode">Startcode von eurer Einladung</label>
-      <div class="row"><input id="startCode" autocomplete="off" spellcheck="false" autocapitalize="characters"><button class="go" id="startBtn">Los geht’s</button></div>
-      <p class="err" id="startErr" role="alert"></p>
-    </form>
-    <button class="ghost" id="resume" hidden>Letzten Stand weiterspielen</button>
+    <h1>Stoppt die Wichtel!</h1>
+    <p class="lead">Sie haben ein Geschenk versteckt. Rettet Weihnachten!</p>
+    <button class="go" id="save">Weihnachten retten</button>
+    <div id="introForm" hidden>
+      <form id="startForm">
+        <label for="startCode">Startcode</label>
+        <div class="row"><input id="startCode" autocomplete="off" spellcheck="false" autocapitalize="characters"><button class="go" id="startBtn">Los geht’s</button></div>
+        <p class="err" id="startErr" role="alert"></p>
+      </form>
+      <button class="ghost" id="resume" hidden>Weiterspielen</button>
+    </div>
   </div>
   <div class="big" aria-hidden="true"><svg class="house" viewBox="0 0 240 232"><path class="g0" d="M4 158H58M182 158H236"/>
 <g data-s="1"><path d="M50 204H190V213H50Z"/><path class="t" d="M58 213l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9m8 9l9-9"/></g>
@@ -52,6 +50,7 @@
   <nav><button id="topBtn">Von oben</button><button id="hintBtn">Tipp</button><button id="again" class="quiet">Neu starten</button></nav>
   <section id="card" hidden aria-live="polite"><button id="cardTab">Rätsel zuklappen</button><div id="cardBody"></div></section>
 </div>
+<button id="ton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="x" d="M3 3l18 18"/></svg></button>
 <div id="toast" role="status"></div>
 
 <div id="busy" hidden><div class="big"><svg class="house" viewBox="0 0 240 232"><path class="g0" d="M4 158H58M182 158H236"/>
